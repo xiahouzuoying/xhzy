@@ -1,0 +1,18 @@
+#!/bin/bash
+#BSUB -J hifiasm
+#BSUB -o %J.output
+#BSUB -e %J.error
+#BSUB -q Q104C512G_X4    
+#BSUB -n 40
+#BSUB -m yi05
+set -exo pipefail
+date
+
+READS=/PATH/to/data/merge.hifi.fastq.gz
+ONT=/PATH/to/data/rra-ONT.pass.fq.gz
+PREFIX=species_name
+H1=/PATH/to/data/HiC_R1.fq.gz
+H2=/PATH/to/data/HiC_R2.fq.gz
+THREADS=40
+
+hifiasm -o ${PREFIX} --telo-m TTTAGGG -t ${THREADS} --h1 ${H1} --h2 ${H2} --ul ${ONT} ${READS} 
